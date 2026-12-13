@@ -1,0 +1,99 @@
+{
+  "manifest_version": 3,
+  "name": "TubeDiscipline",
+  "version": "2.8.1",
+  "description": "Hide YouTube related videos, shorts, comments, suggestions wall, homepage recommendations, trending, and other distractions.",
+  "icons": {
+    "16": "icons/unhook_16.png",
+    "32": "icons/unhook.png",
+    "48": "icons/unhook_48.png",
+    "96": "icons/unhook_96.png",
+    "128": "icons/unhook_128.png"
+  },
+  "permissions": [
+    "storage",
+    "alarms",
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "optional_permissions": [
+    "notifications"
+  ],
+  "host_permissions": [
+    "*://www.youtube.com/*",
+    "*://*/*"
+  ],
+  "action": {
+    "default_icon": "icons/unhook.png",
+    "default_title": "TubeDiscipline",
+    "default_popup": "popup.html"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "redirectToSubscriptions",
+        "enabled": false,
+        "path": "redirect_to_subscriptions_ruleset.json"
+      }
+    ]
+  },
+  "background": {
+    "service_worker": "sync_rulesets.js",
+    "scripts": [
+      "defaults.js",
+      "engine.js",
+      "security.js",
+      "icon_meter.js",
+      "background.js",
+      "sync_rulesets.js"
+    ]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*/*"
+      ],
+      "js": [
+        "square_corners.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true,
+      "css": [
+        "square_corners.css"
+      ]
+    },
+    {
+      "matches": [
+        "*://www.youtube.com/*"
+      ],
+      "js": [
+        "unhook.js",
+        "tracker.js",
+        "reminder_toast.js"
+      ]
+    },
+    {
+      "matches": [
+        "*://www.youtube.com/*"
+      ],
+      "js": [
+        "notify_guard.js"
+      ],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "@unhookng",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  }
+}

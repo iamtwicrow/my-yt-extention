@@ -1,0 +1,104 @@
+:root {
+  color-scheme: dark;
+  /* Brand: one accent colour for the whole interface. Red / amber / green stay only where they carry
+     meaning (danger / unsaved / ok). */
+  --accent: #6c5ce7;        /* fills, borders, active marks */
+  --accent-hover: #8174f0;  /* hover on filled accent */
+  --accent-text: #a99dff;   /* accent as text on dark backgrounds */
+  --accent-dim: #3a3470;    /* dark accent fill (chips, blocks) */
+  --accent-tint: #25213f;   /* faint accent background (selected card) */
+}
+/* Interface text size. Every size in the UI is in rem, so the whole interface scales from
+   this one value. "small" is the original 13px look; "default" is slightly larger. */
+html { font-size: 14px; }
+html[data-text-size="small"] { font-size: 13px; }
+html[data-text-size="large"] { font-size: 16px; }
+html[data-text-size="xlarge"] { font-size: 18px; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 1rem; background: #1a1a1a; color: #fff; margin: 0;
+}
+h3 { margin: 0 0 10px 0; font-size: 1.077rem; color: var(--accent-text); }
+h4 { margin: 14px 0 6px; font-size: 1rem; }
+label { display: flex; align-items: center; padding: 4px 0; cursor: pointer; }
+label:hover { background: #333; }
+label.sub { padding-left: 1.538rem; font-size: 0.923rem; color: #aaa; }
+/* Square corners everywhere: no component may round, in any state or when added dynamically. */
+*, *::before, *::after { border-radius: 0 !important; }
+input[type="checkbox"], input[type="radio"] {
+  -webkit-appearance: none; appearance: none; flex: none; position: relative;
+  width: 1.077rem; height: 1.077rem; margin: 0 0.615rem 0 0; background: #2a2a2a; border: 1px solid #666; cursor: pointer;
+}
+input[type="checkbox"]:checked, input[type="radio"]:checked { background: var(--accent); border-color: var(--accent); }
+input[type="checkbox"]:checked::after, input[type="radio"]:checked::after {
+  content: ""; position: absolute; left: 0.25rem; top: 0.02rem; width: 0.3rem; height: 0.6rem;
+  border: solid #fff; border-width: 0 0.15rem 0.15rem 0; transform: rotate(45deg);
+}
+input:focus-visible, select:focus-visible, button:focus-visible { outline: 1px solid var(--accent); outline-offset: 1px; }
+.muted { color: #aaa; font-size: 0.923rem; }
+.hidden { display: none !important; }
+
+/* controls */
+select, input[type="text"], input[type="number"], input[type="time"] {
+  background: #2a2a2a; color: #fff; border: 1px solid #444; padding: 4px 6px; font: inherit;
+}
+select { max-width: 100%; }
+button {
+  background: #333; color: #fff; border: 1px solid #555; padding: 4px 10px; font: inherit; cursor: pointer;
+}
+button:hover { background: #444; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.danger:hover { background: #7a2020; }
+button:disabled { opacity: .45; cursor: default; }
+
+/* status card (popup + options) */
+.status { background: #242424; border: 1px solid #333; padding: 8px 10px; margin-bottom: 10px; }
+.status .row { display: flex; justify-content: space-between; gap: 8px; padding: 1px 0; }
+.status .big { font-size: 1.077rem; font-weight: 600; }
+.bar { height: 0.462rem; background: #334155; overflow: hidden; margin: 6px 0 3px; }  /* track = the icon ring's dark track */
+.bar > div { height: 100%; background: #6fcf7f; }  /* colour is set from TubeIconMeter.colorFor */
+.bar.out { background: #6b2f33; }                  /* used up = the icon's empty ring colour */
+.chip { display: inline-block; padding: 1px 7px; font-size: 0.846rem; margin: 2px 4px 0 0; background: #333; color: #ddd; }
+.chip.bad { background: #7a2020; }
+.chip.good { background: #1f5a2c; }
+.chip.info { background: var(--accent-dim); }
+.error { color: #ff7777; font-size: 0.923rem; min-height: 0; margin: 4px 0; }
+.error:empty { display: none; }
+
+/* in-page dialogs (confirmations, passwords); they follow the text size */
+.dlg-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 12px; box-sizing: border-box; overflow-y: auto; }
+.dlg { background: #242424; border: 1px solid #555; border-top: 3px solid var(--accent); padding: 1rem 1.15rem; width: 100%; max-width: 32rem; max-height: calc(100vh - 24px); overflow-y: auto; box-sizing: border-box; box-shadow: 0 8px 30px rgba(0,0,0,.6); }
+.dlg-title { margin: 0 0 0.6rem; font-size: 1.154rem; color: #fff; }
+.dlg p { margin: 0 0 0.6rem; line-height: 1.45; color: #ddd; overflow-wrap: anywhere; white-space: pre-line; }
+.dlg ul { margin: 0 0 0.6rem; padding-left: 1.2rem; line-height: 1.45; color: #ddd; }
+.dlg-field { display: flex; flex-direction: column; align-items: stretch; gap: 4px; padding: 4px 0; cursor: default; }
+.dlg-field:hover { background: none; }
+.dlg-field span { color: #aaa; font-size: 0.923rem; }
+.dlg-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 0.8rem; }
+input[type="password"] { background: #2a2a2a; color: #fff; border: 1px solid #444; padding: 4px 6px; font: inherit; min-width: 0; }
+button.danger-fill { background: #c62828; border-color: #ff6b6b; color: #fff; }
+button.danger-fill:hover { background: #e53935; }
+button { line-height: 1.3; }
+
+/* first-run choice of the starting group (popup + Control Panel) */
+.welcome { background: #242424; border: 1px solid #333; border-left: 3px solid var(--accent); padding: 0.7rem 0.8rem; margin-bottom: 10px; }
+.welcome h4 { margin: 0 0 0.3rem; }
+.welcome .choices { display: grid; gap: 6px; margin-top: 0.5rem; }
+.welcome .choice { text-align: left; padding: 0.5rem 0.6rem; white-space: normal; }
+.welcome .choice b { display: block; margin-bottom: 2px; }
+.welcome .choice span { color: #bbb; font-size: 0.923rem; line-height: 1.35; }
+
+/* time picker: hour : minute [AM/PM] */
+.timepicker { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; }
+.timepicker select { padding: 3px 4px; }
+.timepicker .tp-p { margin-left: 4px; }
+.tut-head { display: flex; align-items: flex-start; gap: 8px; }
+.tut-head h4 { flex: 1; }
+button.tut-close { padding: 0 0.45rem; line-height: 1.4; font-size: 1.077rem; background: transparent; border-color: #555; color: #ccc; flex: none; }
+button.tut-close:hover { background: #444; color: #fff; }
+.welcome ol { margin: 0.4rem 0 0; padding-left: 1.2rem; color: #ccc; line-height: 1.4; }
+
+/* info tooltips: (i) button + one floating bubble (see UI.tip) */
+button.info-tip { background: transparent; border: none; color: #aaa; padding: 0 0.4rem; line-height: 1.3; flex: none; font-size: 0.923rem; }
+button.info-tip:hover, button.info-tip:focus-visible { background: transparent; color: #fff; }
+.tip-bubble { position: fixed; z-index: 2000; max-width: min(21rem, calc(100vw - 16px)); box-sizing: border-box; background: #2a2a2a; color: #eee; border: 1px solid #666; padding: 0.45rem 0.65rem; font-size: 0.923rem; line-height: 1.4; box-shadow: 0 4px 12px rgba(0,0,0,.5); pointer-events: none; overflow-wrap: anywhere; }

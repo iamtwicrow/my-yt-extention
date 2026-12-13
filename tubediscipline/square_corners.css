@@ -1,0 +1,11 @@
+/* TubeDiscipline - square corners. Injected by the browser itself (a content-script stylesheet),
+   so a site's Content-Security-Policy cannot block it, like a user style. It only does anything
+   while square_corners.js has set the attribute below on <html>, i.e. when the choice in the
+   Control Panel (Settings > Square corners) covers this site.
+   The two :not(#...) add specificity so that a site's own rule written with ids or several
+   classes (including YouTube's rounded search bar) cannot win over this one. */
+html[data-tubediscipline-square] *:not(#tdsq1):not(#tdsq2),
+html[data-tubediscipline-square] *:not(#tdsq1):not(#tdsq2)::before,
+html[data-tubediscipline-square] *:not(#tdsq1):not(#tdsq2)::after {
+  border-radius: 0px !important;
+}

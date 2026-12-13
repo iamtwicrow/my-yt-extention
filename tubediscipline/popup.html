@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    body { width: 23rem; padding: 12px; box-sizing: border-box; }
+    .current { background: #242424; border: 1px solid #333; border-left: 3px solid var(--accent); padding: 8px 10px; margin-bottom: 10px; }
+    .current .lbl { font-size: 0.769rem; text-transform: uppercase; letter-spacing: .06em; color: #aaa; }
+    .current .val { font-size: 1.231rem; font-weight: 600; margin-bottom: 6px; overflow-wrap: anywhere; }
+    .current .val:last-child { margin-bottom: 0; }
+    .current .val.sub { font-size: 1.077rem; font-weight: 500; }
+    .switchers { display: grid; grid-template-columns: auto 1fr; gap: 6px 8px; align-items: center; margin: 10px 0; }
+    .switchers select { min-width: 0; width: 100%; }
+    .btnrow { display: flex; gap: 6px; margin: 0 0 8px; }
+    .btnrow button { flex: 1; padding: 3px 6px; font-size: 0.923rem; white-space: nowrap; }
+    .locknote { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 8px; }
+    .locknote .txt { flex: 1; min-width: 8rem; }
+    .unlockrow { display: flex; gap: 6px; margin: 0 0 8px; }
+    .unlockrow input { flex: 1; min-width: 0; }
+    .rempanel { background: #242424; border: 1px solid #333; border-left: 3px solid var(--accent); padding: 8px 10px; margin: 0 0 8px; }
+    .rempanel textarea { width: 100%; box-sizing: border-box; resize: vertical; margin: 6px 0; }
+    .rempanel .quick { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+    .rempanel .when { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .rempanel .when input[type="date"] { min-width: 0; }
+    .rempanel .btns { display: flex; justify-content: flex-end; gap: 6px; margin-top: 6px; }
+    .rempanel .count { text-align: right; }
+    .remnote { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 0 0 6px; }
+    .remnote .txt { flex: 1; min-width: 8rem; }
+    .remlist { margin: 0 0 8px; }
+    .remlist .item { display: flex; align-items: flex-start; gap: 6px; padding: 4px 0; border-bottom: 1px solid #333; }
+    .remlist .item:last-child { border-bottom: 0; }
+    .remlist .body { flex: 1; min-width: 0; }
+    .remlist .msg { overflow-wrap: anywhere; white-space: pre-wrap; }
+    .remlist button.del { padding: 0 0.45rem; line-height: 1.4; background: transparent; color: #ccc; flex: none; }
+    .remlist button.del:hover { background: #7a2020; color: #fff; }
+    .remok { color: #7bd88f; font-size: 0.923rem; margin: 0 0 6px; }
+    .remok:empty { display: none; }
+  </style>
+</head>
+<body>
+  <h3>TubeDiscipline</h3>
+
+  <div id="welcome" class="welcome hidden"></div>
+
+  <div class="current">
+    <div class="lbl">Current group</div>
+    <div class="val" id="curGroup">-</div>
+    <div class="lbl">Current preset</div>
+    <div class="val sub" id="curPreset">-</div>
+  </div>
+
+  <div id="status"></div>
+
+  <div class="switchers">
+    <span class="muted">Group</span><select id="groupSelect" aria-label="Switch group"></select>
+    <span class="muted">Preset</span><select id="presetSelect" aria-label="Switch preset"></select>
+    <span class="muted hidden" id="setupLbl">Setup</span><select class="hidden" id="setupSelect" aria-label="Switch saved setup"></select>
+  </div>
+  <div class="locknote muted hidden" id="lockNote">
+    <span class="txt" id="lockText">&#128274; Switching is password-protected.</span>
+    <button id="unlockShow">Unlock</button>
+  </div>
+  <div class="unlockrow hidden" id="unlockRow">
+    <input type="password" id="unlockPw" placeholder="Password" aria-label="Password" autocomplete="current-password" maxlength="256">
+    <button class="primary" id="unlockBtn">Unlock</button>
+  </div>
+  <div class="error" id="error"></div>
+
+  <div class="btnrow">
+    <button id="addRem">&#65291; Add reminder</button>
+    <button class="primary manage" id="manage">Open Control Panel</button>
+  </div>
+  <div class="remok" id="remOk" role="status"></div>
+  <div class="rempanel hidden" id="remPanel">
+    <div class="tut-head"><h4>New reminder</h4>
+      <button class="tut-close" id="remClose" title="Close" aria-label="Close">&times;</button></div>
+    <textarea id="remMsg" rows="2" maxlength="300" placeholder="What should the reminder say?" aria-label="Reminder message"></textarea>
+    <div class="muted count" id="remCount">0 / 300</div>
+    <div class="quick" id="remQuick"></div>
+    <div class="when">
+      <input type="date" id="remDate" aria-label="Reminder date">
+      <span id="remTimeHost"></span>
+    </div>
+    <div class="remnote muted hidden" id="remPerm">
+      <span class="txt">Desktop notifications are off: this only shows on open YouTube pages.</span>
+      <button id="remPermBtn">Allow</button>
+    </div>
+    <div class="error" id="remError"></div>
+    <div class="btns"><button id="remCancel">Cancel</button><button class="primary" id="remSave">Set reminder</button></div>
+  </div>
+  <div class="remlist hidden" id="remList"></div>
+
+  <script src="defaults.js"></script>
+  <script src="engine.js"></script>
+  <script src="icon_meter.js"></script>
+  <script src="ui.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
